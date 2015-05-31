@@ -88,6 +88,10 @@ $
 
 Great! We now have 3 messages in the `stufftodo` topic to be processed.
 
+If you'd like to do this from Ruby, check out the `Poseidon::Producer` class from the poseidon gem:
+
+https://github.com/bpot/poseidon
+
 ## Step 5: Create Turbine processor
 
 Put the following Ruby source code into a file:
