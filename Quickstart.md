@@ -30,7 +30,7 @@ Resolving dependencies....
 
 ## Step 3: Install and launch [[Kafka and Zookeeper]]
 
-**NOTE:** the rake tasks to install Kafka and Zookeeper are bundled as part of Turbine and usable within your own project! Please see the [[Rake Tasks]] section on how to reuse this functionality in your own project.
+**NOTE:** the rake tasks to install Kafka and Zookeeper are bundled as part of Turbine and usable within your own project! Please see the [[Rake Tasks and Kafka Helper]] section of the Wiki on how to reuse this functionality in your own project.
 
 ```
 $ bundle exec rake kafka:start
