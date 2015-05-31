@@ -158,7 +158,7 @@ up
 When you restart your processor, it should pick up where it left off:
 
 ```
-$ bundle exec ruby myprocessor.rb                                                                             
+$ bundle exec ruby myprocessor.rb
 "queue"
 "stuff"
 "up"
