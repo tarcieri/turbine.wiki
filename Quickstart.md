@@ -85,3 +85,37 @@ baz
 ^D
 $
 ```
+
+Great! We now have 3 messages in the `stufftodo` topic to be processed.
+
+## Step 5: Create Turbine processor
+
+Put the following Ruby source code into a file:
+
+```ruby
+require "turbine"
+require "turbine/consumer/kafka"
+
+consumer = Turbine::Consumer::Kafka.new(
+  "stufftodo-processors", # Group name
+  ["localhost:9092"],     # Kafka brokers
+  ["localhost:2181"],     # Zookeeper hosts
+  "stufftodo"             # Topic name
+)
+
+processor = Turbine::Processor.new(min_threads: 4, max_threads: 4, max_queue: 64)
+
+processor.process(consumer) do |msg|
+  p msg
+end
+```
+
+Now run it:
+
+```
+$ bundle exec ruby myprocessor.rb
+Performance on MRI may be improved with the concurrent-ruby-ext gem. Please see http://concurrent-ruby.com
+"foo"
+"bar"
+"baz"
+```
