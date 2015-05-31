@@ -31,3 +31,35 @@ Resolving dependencies....
 ## Step 3: Install [[Kafka and Zookeeper]]
 
 **NOTE:** the rake tasks to install Kafka and Zookeeper are bundled as part of Turbine and usable within your own project! Please see the [[Rake Tasks]] section on how to reuse this functionality in your own project.
+
+```
+$ bundle exec rake kafka:start
+mkdir -p tmp
+*** Downloading Kafka
+curl https://www.apache.org/dist/kafka/0.8.2.1/kafka_2.10-0.8.2.1.tgz -o tmp/kafka_2.10-0.8.2.1.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 15.4M  100 15.4M    0     0   881k      0  0:00:17  0:00:17 --:--:--  834k
+*** Unpacking Kafka
+tar -zxf tmp/kafka_2.10-0.8.2.1.tgz
+mv kafka_2.10-0.8.2.1 kafka
+*** Downloading Zookeeper
+curl https://archive.apache.org/dist/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz -o tmp/zookeeper-3.4.6.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 16.8M  100 16.8M    0     0   110k      0  0:02:35  0:02:35 --:--:--  152k
+*** Unpacking Zookeeper
+tar -zxf tmp/zookeeper-3.4.6.tar.gz
+mv zookeeper-3.4.6 zookeeper
+mkdir -p /private/tmp/turbine/zookeeper/data
+rm -r /private/tmp/turbine/zookeeper/conf/zoo_sample.cfg
+*** Starting Zookeeper
+cd zookeeper && bin/zkServer.sh start
+JMX enabled by default
+Using config: /tmp/turbine/zookeeper/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+*** Starting Kafka
+cd kafka && bin/kafka-server-start.sh config/server.properties &
+[And then a miracle happens...]
+*** Kafka started!
+```
