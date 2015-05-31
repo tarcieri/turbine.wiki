@@ -1,0 +1,1 @@
+This is a short tutorial designed to help you quickly get Turbine set up on your computer and assist you in writing your first stream processing job.
