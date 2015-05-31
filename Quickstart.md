@@ -118,7 +118,7 @@ processor.process(consumer) do |msg|
 end
 ```
 
-Now run it:
+## Step 6: Run it!
 
 ```
 $ bundle exec ruby myprocessor.rb
