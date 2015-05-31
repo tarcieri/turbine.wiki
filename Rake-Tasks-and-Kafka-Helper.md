@@ -8,7 +8,7 @@ These rake tasks can be used to download and launch Kafka and Zookeeper:
 require "turbine/rake_tasks"
 ```
 
-https://github.com/tarcieri/turbine/blob/master/lib/turbine/rake_tasks.rb
+**Source:** https://github.com/tarcieri/turbine/blob/master/lib/turbine/rake_tasks.rb
 
 ## Kafka Helper
 
@@ -18,4 +18,4 @@ The `Turbine::KafkaHelper` module provides a set of helper methods that can be u
 require "turbine/kafka_helper
 ```
 
-https://github.com/tarcieri/turbine/blob/master/lib/turbine/kafka_helper.rb
+**Source:** https://github.com/tarcieri/turbine/blob/master/lib/turbine/kafka_helper.rb
