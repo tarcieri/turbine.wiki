@@ -122,8 +122,42 @@ Now run it:
 
 ```
 $ bundle exec ruby myprocessor.rb
-Performance on MRI may be improved with the concurrent-ruby-ext gem. Please see http://concurrent-ruby.com
 "foo"
 "bar"
 "baz"
+```
+
+In a different terminal, launch the console producer, and send your processor some other messages:
+
+```
+$ kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic stufftodo
+qux
+herp
+derp
+```
+
+You should see these messages get processed by your processor:
+
+```
+"qux"
+"herp"
+"derp"
+```
+
+Now, try hitting ^C on your processor and queueing up some more messages using `kafka-console-producer`:
+
+```
+$ kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic stufftodo
+queue
+stuff
+up
+```
+
+When you restart your processor, it should pick up where it left off:
+
+```
+$ bundle exec ruby myprocessor.rb                                                                             
+"queue"
+"stuff"
+"up"
 ```
