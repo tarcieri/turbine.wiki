@@ -63,3 +63,25 @@ cd kafka && bin/kafka-server-start.sh config/server.properties &
 [And then a miracle happens...]
 *** Kafka started!
 ```
+
+## Step 4: Create and populate a Kafka topic
+
+Kafka organizes logs of messages into "topics". Our stream processor will be configured to process one of these topics at a time.
+
+First, let's create a topic. We'll call it `stufftodo`:
+
+```
+$ kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic stufftodo
+Created topic "stufftodo".
+```
+
+Now let's put some messages into the `stufftodo` topic to process:
+
+```
+$ kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic stufftodo
+foo
+bar
+baz
+^D
+$
+```
