@@ -107,7 +107,11 @@ consumer = Turbine::Consumer::Kafka.new(
   "stufftodo"             # Topic name
 )
 
-processor = Turbine::Processor.new(min_threads: 4, max_threads: 4, max_queue: 64)
+processor = Turbine::Processor.new(
+  min_threads: 4,
+  max_threads: 4,
+  max_queue: 64
+)
 
 processor.process(consumer) do |msg|
   p msg
