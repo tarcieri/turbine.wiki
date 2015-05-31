@@ -120,6 +120,8 @@ end
 
 ## Step 6: Run it!
 
+Run your processor for the first time. It should start with the messages in the topic we had queued up from before:
+
 ```
 $ bundle exec ruby myprocessor.rb
 "foo"
