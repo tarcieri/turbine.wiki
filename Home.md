@@ -5,4 +5,4 @@
 
 ## Resources
 
-* [[Rake Tasks]]: Tasks for installing and launching Kafka and Zookeeper in your own project/integration tests
+* [[Rake Tasks and Kafka Helper]]: Tasks for installing and launching Kafka and Zookeeper in your own project/integration tests
